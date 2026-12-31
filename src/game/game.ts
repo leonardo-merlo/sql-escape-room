@@ -16,8 +16,6 @@ import { buildReport, missionScore, newGame, type SavedGame, saveGame } from "./
 
 const OPENING_TIME = 900;
 const FADE_TIME = 450;
-/** The first floors are always open; the others open when the player gets there. */
-const FREE_FLOORS = 2;
 
 const ITEM_NAMES: Record<ItemStyle, string> = {
   drawer: "a gaveta",
@@ -168,8 +166,8 @@ export class Game {
     this.notebook = notebook;
   }
 
+  /** The first floor is always open; the others open when the player gets there. */
   private isOpenFloor(index: number): boolean {
-    if (index < FREE_FLOORS) return true;
     const first = this.levels.slice(0, index).reduce((sum, level) => sum + level.missions.length, 0);
     return (this.saved?.reached ?? 0) >= first;
   }
